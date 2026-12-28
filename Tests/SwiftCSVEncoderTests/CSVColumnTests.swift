@@ -36,4 +36,23 @@ final class CSVColumnTests: XCTestCase {
         let resolvedColumn = column.attribute(testRecord)
         XCTAssertEqual(resolvedColumn.encode(configuration: .default), "Doctor Who")
     }
+
+    func testExportQuotesLineBreaksInCellsAndHeaders() {
+        for lineBreak in ["\n", "\r", "\r\n"] {
+            let table = CSVTable<String>(columns: [
+                CSVColumn("First\(lineBreak)column") { $0 },
+                CSVColumn("Next") { _ in "x" }
+            ])
+
+            let csv = table.export(rows: ["a\(lineBreak)b"])
+
+            XCTAssertEqual(csv, "\"First\(lineBreak)column\",Next\r\n\"a\(lineBreak)b\",x")
+        }
+    }
+
+    func testExportLeavesLiteralBackslashNUnquoted() {
+        let table = CSVTable<String>(columns: [CSVColumn("Note") { $0 }])
+
+        XCTAssertEqual(table.export(rows: [#"a\nb"#]), "Note\r\na\\nb")
+    }
 }
