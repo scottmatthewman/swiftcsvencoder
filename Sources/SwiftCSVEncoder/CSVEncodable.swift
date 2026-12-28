@@ -102,7 +102,7 @@ extension Optional: CSVEncodable where Wrapped: CSVEncodable {
 extension CSVEncodable {
     internal func escapedOutput(configuration: CSVEncoderConfiguration) -> String {
         let output = self.encode(configuration: configuration)
-        if output.contains(",") || output.contains("\"") || output.contains(#"\n"#) || output.hasPrefix(" ") || output.hasSuffix(" ") {
+        if output.contains(",") || output.contains("\"") || output.contains(where: \.isNewline) || output.hasPrefix(" ") || output.hasSuffix(" ") {
             // Escape existing double quotes by doubling them
             let escapedQuotes = output.replacingOccurrences(of: "\"", with: "\"\"")
 
