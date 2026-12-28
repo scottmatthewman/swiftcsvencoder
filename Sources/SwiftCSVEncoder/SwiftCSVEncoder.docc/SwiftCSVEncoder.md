@@ -50,7 +50,7 @@ CSVColumn("Description") { $0.description }
 CSVColumn("Description", \.description)
 ```
 
-``SwiftCSVEncoder`` adds ``CSVEncodable`` conformance to the Swift primitives `String`, `Int`, `Double`, `Bool` and Foundation data types `Date` and `UUID`. Optional forms are automatically handled, with `nil` values being output as empty cells.
+``SwiftCSVEncoder`` adds ``CSVEncodable`` conformance to `String`, `Bool`, `Float`, `Double`, `Date` and `UUID`. It also supports `Int`, `UInt` and the signed and unsigned 8-, 16-, 32- and 64-bit integer types. Optional forms are automatically handled, with `nil` values being output as empty cells.
 
 ``CSVTable/init(columns:configuration:)`` optionally takes a `configuration:` object that specifies strategies for converting `Date` and `Bool` values into strings. This can be essential for some CSV importers which expect columns of those types to be in a specific format in order to correctly recognise them. 
 

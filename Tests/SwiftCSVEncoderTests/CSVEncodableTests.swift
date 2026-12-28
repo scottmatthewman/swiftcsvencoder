@@ -23,6 +23,32 @@ final class CSVEncodableTests: XCTestCase {
         XCTAssertEqual(sourceInt.encode(configuration: .default), "12345678", "Int should encode as a plain number without formatting")
     }
 
+    func testFixedWidthIntegersEncodeWithoutLosingPrecision() {
+        XCTAssertEqual(Int8.min.encode(configuration: .default), "-128")
+        XCTAssertEqual(Int16.min.encode(configuration: .default), "-32768")
+        XCTAssertEqual(Int32.min.encode(configuration: .default), "-2147483648")
+        XCTAssertEqual(Int64.min.encode(configuration: .default), "-9223372036854775808")
+        XCTAssertEqual(UInt(4_000_000_000).encode(configuration: .default), "4000000000")
+        XCTAssertEqual(UInt8.max.encode(configuration: .default), "255")
+        XCTAssertEqual(UInt16.max.encode(configuration: .default), "65535")
+        XCTAssertEqual(UInt32.max.encode(configuration: .default), "4294967295")
+        XCTAssertEqual(UInt64.max.encode(configuration: .default), "18446744073709551615")
+    }
+
+    func testNumericKeyPathsExportWithoutWideningFloat() {
+        struct Reading {
+            let id: UInt64
+            let value: Float?
+        }
+        let table = CSVTable<Reading>(columns: [
+            CSVColumn("ID", \.id),
+            CSVColumn("Value", \.value)
+        ])
+        let rows = [Reading(id: .max, value: 0.1), Reading(id: 0, value: nil)]
+
+        XCTAssertEqual(table.export(rows: rows), "ID,Value\r\n18446744073709551615,0.1\r\n0,")
+    }
+
     func testDoubleEncodesToStringRepresentation() {
         let sourceDouble = 12_345.678_901
 
