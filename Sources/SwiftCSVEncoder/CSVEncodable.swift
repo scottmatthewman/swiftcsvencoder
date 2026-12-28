@@ -14,8 +14,9 @@ import Foundation
 ///
 /// SwiftCSVEncoder provides default support for the following data types:
 /// * ``Swift/String``
-/// * ``Swift/Int``
-/// * ``Swift/Double``
+/// * ``Swift/Int``, ``Swift/Int8``, ``Swift/Int16``, ``Swift/Int32``, ``Swift/Int64``
+/// * ``Swift/UInt``, ``Swift/UInt8``, ``Swift/UInt16``, ``Swift/UInt32``, ``Swift/UInt64``
+/// * ``Swift/Float``, ``Swift/Double``
 /// * ``Swift/Bool``
 /// * ``Foundation/Date``
 /// * ``Foundation/UUID``
@@ -68,7 +69,24 @@ extension UUID: CSVEncodable {
     }
 }
 
-extension Int: CSVEncodable {
+extension CSVEncodable where Self: FixedWidthInteger {
+    public func encode(configuration: CSVEncoderConfiguration) -> String {
+        String(self)
+    }
+}
+
+extension Int: CSVEncodable {}
+extension Int8: CSVEncodable {}
+extension Int16: CSVEncodable {}
+extension Int32: CSVEncodable {}
+extension Int64: CSVEncodable {}
+extension UInt: CSVEncodable {}
+extension UInt8: CSVEncodable {}
+extension UInt16: CSVEncodable {}
+extension UInt32: CSVEncodable {}
+extension UInt64: CSVEncodable {}
+
+extension Float: CSVEncodable {
     public func encode(configuration: CSVEncoderConfiguration) -> String {
         String(self)
     }
